@@ -136,7 +136,7 @@ function render(dk) {
 
   let html = '', nowDone = false;
   slots.forEach(s => {
-    if (dk === todayKey && !nowDone && nowMins < s.s) {
+    if (dk === todayKey && !nowDone && nowMins < s.e) {
       html += `<div class="now-row"><div class="now-dot"></div><div class="now-line"></div><div class="now-txt">NOW</div></div>`;
       nowDone = true;
     }
@@ -149,7 +149,7 @@ function render(dk) {
     }
   });
   if (dk === todayKey && !nowDone) {
-    html = `<div class="now-row"><div class="now-dot"></div><div class="now-line"></div><div class="now-txt">NOW</div></div>` + html;
+    html += `<div class="now-row"><div class="now-dot"></div><div class="now-line"></div><div class="now-txt">NOW</div></div>`;
   }
   sc.innerHTML = html;
 }
